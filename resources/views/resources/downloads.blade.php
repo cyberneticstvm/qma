@@ -19,6 +19,9 @@
                                     <x-resource-date :date="$document['date'] ?? null" :year="$document['year']" />
                                     @if ($document['file_bytes']) <small>{{ \Illuminate\Support\Number::fileSize($document['file_bytes']) }}</small> @endif
                                 </div>
+                                @if ($document['summary'])
+                                    <p class="text-sm text-muted">{{ $document['summary'] }}</p>
+                                @endif
                             </div>
                             <div class="document-actions">
                                 <a class="text-link" href="{{ route('downloads.preview', ['document' => $slug]) }}">Open PDF <span aria-hidden="true">↗</span><span class="sr-only"> for {{ $document['title'] }}</span></a>

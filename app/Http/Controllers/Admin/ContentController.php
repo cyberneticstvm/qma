@@ -137,6 +137,13 @@ final class ContentController
                 ->orderBy('title')->get(['kind', 'slug', 'title'])->groupBy(fn (ContentItem $item) => $item->kind->value)
             : collect();
 
-        return view('admin.cms.edit', compact('module', 'item', 'details', 'presented', 'links'));
+        $publicUrl = $item->exists && $item->visibility() === 'Published' ? match ($module) {
+            ContentKind::Banner => route('home'),
+            ContentKind::News => route('news.article', ['article' => $item->slug]),
+            ContentKind::Album => route('gallery.album', ['album' => $item->slug]),
+            ContentKind::Download => route('downloads.preview', ['document' => $item->slug]),
+        } : null;
+
+        return view('admin.cms.edit', compact('module', 'item', 'details', 'presented', 'links', 'publicUrl'));
     }
 }

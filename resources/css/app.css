@@ -449,6 +449,10 @@
     .cms-field-pair { @apply grid gap-4 sm:grid-cols-2; }
     .cms-field-help { @apply mt-1.5 text-xs text-muted; }
     .cms-field .field-error { @apply mt-1.5 text-xs text-[#8c2922]; }
+    :is(.enquiry-form, .cms-editor, .cms-search, .resource-filters) :is(input, textarea)::placeholder {
+        color: var(--color-muted);
+        opacity: 1;
+    }
     .cms-check { @apply flex items-start gap-2 text-sm leading-snug text-ink; }
     .cms-check input { @apply size-4 shrink-0 accent-navy; }
     .cms-editor .text-link { @apply justify-self-start; }

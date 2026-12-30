@@ -5,7 +5,6 @@ namespace App\Services;
 use App\Models\ContentItem;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\File;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 use RuntimeException;
@@ -120,6 +119,6 @@ final class ContentMedia
             throw new RuntimeException('Invalid CMS media token.');
         }
 
-        return Storage::disk('local')->path('qma-cms/'.$item->id.'/'.($preview ? 'preview-' : '').$filename);
+        return storage_path('app/private/qma-cms/'.$item->id.'/'.($preview ? 'preview-' : '').$filename);
     }
 }

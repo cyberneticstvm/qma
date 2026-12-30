@@ -63,7 +63,11 @@ The dashboard reads the same published database records as the public site. The 
 
 Featured records appear on the homepage in display order. If a module has no featured records, the homepage uses the module's default order. Existing public slugs are kept when a title changes.
 
-Run PHP with GD and WebP support for image uploads. Keep the web server's request limits and PHP upload limits large enough for your file sizes. Back up the database and `storage/app/private/qma-cms` together. Uploaded files are served through Laravel so drafts, future scheduled content, and trashed items stay private.
+Published banner edits appear on the homepage. Published news, albums and downloads update their public listings and any homepage selections on the next request. Each published item's editor links to its public page or PDF. Drafts, future scheduled items and trashed items stay out of the public listings.
+
+The CMS routes send cache headers for the browser and Hostinger's LiteSpeed server. After deploying these route changes, purge any previously cached pages in hPanel once. Keep the CMS URLs out of forced full-page CDN caching.
+
+Run PHP with GD and WebP support for image uploads. Keep the web server's request limits and PHP upload limits large enough for your file sizes. CMS images, thumbnails and PDFs are saved under `storage/app/private/qma-cms/{item-id}` inside the Laravel application's storage directory. On Hostinger this is under `qma-app/storage`. Laravel creates the upload subdirectories as needed and serves published files through its media routes. Keep this directory writable by PHP and back it up with the database.
 
 ## Search indexing and staging
 

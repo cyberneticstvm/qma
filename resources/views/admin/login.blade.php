@@ -27,12 +27,12 @@
                     @csrf
                     <div>
                         <label for="email">Email address</label>
-                        <input id="email" name="email" type="email" value="{{ old('email') }}" autocomplete="username" maxlength="254" required>
+                        <input id="email" name="email" type="email" value="{{ old('email') }}" placeholder="admin@example.com" autocomplete="username" maxlength="254" required>
                     </div>
                     <div>
                         <label for="password">Password</label>
                         <div class="admin-password-field">
-                            <input id="password" name="password" type="password" autocomplete="current-password" maxlength="72" required>
+                            <input id="password" name="password" type="password" placeholder="Enter your password" autocomplete="current-password" maxlength="72" required>
                             <button type="button" data-password-toggle aria-controls="password" aria-pressed="false" hidden>Show</button>
                         </div>
                     </div>

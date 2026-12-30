@@ -67,19 +67,19 @@
                     <div class="enquiry-fields">
                         <div>
                             <label for="name">Name</label>
-                            <input id="name" name="name" value="{{ $previous('name') }}" autocomplete="name" required maxlength="100"
+                            <input id="name" name="name" value="{{ $previous('name') }}" placeholder="Enter your full name" autocomplete="name" required maxlength="100"
                                 @error('name') aria-invalid="true" aria-describedby="name-error" @enderror>
                             @error('name') <p class="field-error" id="name-error">{{ $message }}</p> @enderror
                         </div>
                         <div>
                             <label for="email">Email</label>
-                            <input id="email" name="email" type="email" value="{{ $previous('email') }}" autocomplete="email" required maxlength="254"
+                            <input id="email" name="email" type="email" value="{{ $previous('email') }}" placeholder="name@example.com" autocomplete="email" required maxlength="254"
                                 @error('email') aria-invalid="true" aria-describedby="email-error" @enderror>
                             @error('email') <p class="field-error" id="email-error">{{ $message }}</p> @enderror
                         </div>
                         <div>
                             <label for="phone">Phone <span>(optional)</span></label>
-                            <input id="phone" name="phone" type="tel" value="{{ $previous('phone') }}" autocomplete="tel" maxlength="25"
+                            <input id="phone" name="phone" type="tel" value="{{ $previous('phone') }}" placeholder="e.g. +91 98765 43210" autocomplete="tel" maxlength="25"
                                 @error('phone') aria-invalid="true" aria-describedby="phone-error" @enderror>
                             @error('phone') <p class="field-error" id="phone-error">{{ $message }}</p> @enderror
                         </div>
@@ -96,14 +96,14 @@
 
                     <div>
                         <label for="subject">Subject</label>
-                        <input id="subject" name="subject" value="{{ $previous('subject') }}" required maxlength="150"
+                        <input id="subject" name="subject" value="{{ $previous('subject') }}" placeholder="e.g. Membership eligibility" required maxlength="150"
                             @error('subject') aria-invalid="true" aria-describedby="subject-error" @enderror>
                         @error('subject') <p class="field-error" id="subject-error">{{ $message }}</p> @enderror
                     </div>
 
                     <div>
                         <label for="message">Message <span>(optional)</span></label>
-                        <textarea id="message" name="message" rows="5" maxlength="3000"
+                        <textarea id="message" name="message" rows="5" maxlength="3000" placeholder="Tell us how QMA can help"
                             @error('message') aria-invalid="true" aria-describedby="message-error" @enderror>{{ $previous('message') }}</textarea>
                         @error('message') <p class="field-error" id="message-error">{{ $message }}</p> @enderror
                     </div>

@@ -22,6 +22,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="{{ $description }}">
+    <link rel="icon" href="{{ asset('favicon.ico') }}" type="image/x-icon" sizes="16x16 32x32 48x48">
     @if (! $indexable || $noindex)
         <meta name="robots" content="{{ $indexable && ! request()->routeIs('admin.*') ? 'noindex, follow' : 'noindex, nofollow' }}">
     @endif

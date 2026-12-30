@@ -12,7 +12,7 @@
             <form method="get" action="{{ route('admin.cms.index', $module->value) }}" class="cms-search">
                 @if ($trashed) <input type="hidden" name="view" value="trash"> @endif
                 <label for="cms-search" class="sr-only">Search by title</label>
-                <input type="search" name="q" id="cms-search" placeholder="Search by title" value="{{ $search }}" maxlength="100">
+                <input type="search" name="q" id="cms-search" placeholder="Enter part of a title" value="{{ $search }}" maxlength="100">
                 <button class="text-link" type="submit">Search</button>
             </form>
             <a class="text-link" href="{{ route('admin.cms.index', $trashed ? [$module->value] : [$module->value, 'view' => 'trash']) }}">

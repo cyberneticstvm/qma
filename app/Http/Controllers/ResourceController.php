@@ -125,7 +125,7 @@ final class ResourceController
     private function catalogue(Request $request, array $records, int $perPage, bool $events = false): array
     {
         $items = collect($records)->map(function (array $item) {
-            $item['year'] = (string) ($item['year'] ?? substr($item['date'] ?? '', 0, 4));
+            $item['year'] = ! empty($item['date']) ? substr($item['date'], 0, 4) : (string) ($item['year'] ?? '');
 
             return $item;
         });
