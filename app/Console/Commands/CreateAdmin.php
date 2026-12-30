@@ -14,7 +14,7 @@ final class CreateAdmin extends Command
 {
     protected $signature = 'qma:admin';
 
-    protected $description = 'Create a QMA administrator with a private password prompt';
+    protected $description = 'Create a QMA administrator';
 
     public function handle(): int
     {
@@ -31,8 +31,9 @@ final class CreateAdmin extends Command
             return self::FAILURE;
         }
 
-        $password = (string) $this->secret('Choose a password (at least 12 characters)', fallback: false);
-        $confirmation = (string) $this->secret('Confirm the password', fallback: false);
+        $this->warn('If hidden input is unavailable, both password entries will appear on screen.');
+        $password = (string) $this->secret('Choose a password (at least 12 characters)', fallback: true);
+        $confirmation = (string) $this->secret('Confirm the password', fallback: true);
         $credentials = Validator::make([
             'password' => $password,
             'password_confirmation' => $confirmation,
